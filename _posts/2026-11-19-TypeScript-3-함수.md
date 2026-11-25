@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "TypeScript (3) - 함수"
-date: 2026-11-19 00:30:59 +0900
+date: 2026-11-19 00:31:59 +0900
 categories: ["TypeScript"]
 tags: ["typescript", "타입스크립트", "함수", "함수 타입", "나머지 매개변수", "오버로드"]
 ---

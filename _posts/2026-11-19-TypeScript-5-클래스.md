@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "TypeScript (5) - 클래스"
-date: 2026-11-19 00:30:59 +0900
+date: 2026-11-19 00:33:59 +0900
 categories: ["TypeScript"]
 tags: ["typescript", "타입스크립트", "클래스", "접근 제어자", "readonly", "static", "추상 클래스"]
 ---

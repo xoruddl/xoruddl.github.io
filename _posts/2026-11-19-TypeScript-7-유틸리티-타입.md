@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "TypeScript (7) - 유틸리티 타입"
-date: 2026-11-19 00:30:59 +0900
+date: 2026-11-19 00:35:59 +0900
 categories: ["TypeScript"]
 tags: ["typescript", "타입스크립트", "유틸리티 타입", "utility types", "keyof", "Partial", "Record", "Pick", "Omit"]
 ---

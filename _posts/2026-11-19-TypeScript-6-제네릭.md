@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "TypeScript (6) - 제네릭"
-date: 2026-11-19 00:30:59 +0900
+date: 2026-11-19 00:34:59 +0900
 categories: ["TypeScript"]
 tags: ["typescript", "타입스크립트", "제네릭", "generics", "타입 매개변수", "제네릭 제약"]
 ---

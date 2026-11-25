@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "TypeScript (4) - 리터럴, 유니온/교차 타입"
-date: 2026-11-19 00:30:59 +0900
+date: 2026-11-19 00:32:59 +0900
 categories: ["TypeScript"]
 tags: ["typescript", "타입스크립트", "리터럴 타입", "유니온 타입", "교차 타입"]
 ---
