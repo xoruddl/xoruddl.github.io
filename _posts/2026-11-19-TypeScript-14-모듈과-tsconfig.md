@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "TypeScript (14) - 모듈과 tsconfig"
-date: 2026-11-19 13:45:25 +0900
+date: 2026-11-19 13:51:25 +0900
 categories: ["TypeScript"]
 tags: ["typescript", "타입스크립트", "모듈과 tsconfig"]
 ---

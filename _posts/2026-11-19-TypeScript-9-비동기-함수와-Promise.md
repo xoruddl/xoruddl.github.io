@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "TypeScript (9) - 비동기 함수와 Promise"
-date: 2026-11-19 13:45:25 +0900
+date: 2026-11-19 13:46:25 +0900
 categories: ["TypeScript"]
 tags: ["typescript", "타입스크립트", "비동기 함수와 Promise"]
 ---

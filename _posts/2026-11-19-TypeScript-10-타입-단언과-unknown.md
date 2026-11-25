@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "TypeScript (10) - 타입 단언과 unknown"
-date: 2026-11-19 13:45:25 +0900
+date: 2026-11-19 13:47:25 +0900
 categories: ["TypeScript"]
 tags: ["typescript", "타입스크립트", "타입 단언과 unknown"]
 ---
