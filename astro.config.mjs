@@ -8,7 +8,11 @@ export default defineConfig({
   integrations: [sitemap()],
   markdown: {
     shikiConfig: {
-      theme: 'github-dark-default',
+      // 라이트 테마 색은 인라인으로, 다크 테마 색은 --shiki-dark 변수로 들어간다 (global.css에서 전환).
+      themes: {
+        light: 'github-light-default',
+        dark: 'github-dark-default',
+      },
       wrap: true,
     },
   },
