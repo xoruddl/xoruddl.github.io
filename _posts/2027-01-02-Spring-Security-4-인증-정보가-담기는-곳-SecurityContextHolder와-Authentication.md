@@ -8,7 +8,7 @@ tags: ["spring security", "securitycontextholder", "authentication", "grantedaut
 
 Spring Security (3)에서는 `/api/admin/**`에 `hasRole("ADMIN")`이라는 규칙을 걸었다. 그런데 `AuthorizationFilter`는 "이 요청의 사용자가 `ADMIN`인지"를 어떻게 알까? 2편에서 본 것처럼 앞쪽 필터가 사용자를 확인하고 뒤쪽 필터가 판단한다면, 두 필터 사이에 정보를 주고받는 약속된 장소가 있어야 한다.
 
-이번 글에서는 그 장소인 `SecurityContextHolder`와 그 안에 담기는 `Authentication`의 구조를 살펴본다. 다음 글에서 토큰 인증 필터를 직접 만들 때, 필터가 해야 할 일이 결국 "이 장소에 올바른 값을 넣는 것"이라는 점을 이해하기 위한 준비다.
+이번 글에서는 그 장소인 `SecurityContextHolder`와 그 안에 담기는 `Authentication`의 구조를 살펴본다. 뒤에서 토큰 인증 필터를 직접 만들 때, 필터가 해야 할 일이 결국 "이 장소에 올바른 값을 넣는 것"이라는 점을 이해하기 위한 준비다.
 
 ---
 
@@ -39,7 +39,7 @@ Spring Security는 `SecurityContextHolder`가 **어떻게 채워졌는지는 따
 
 `Authentication`은 세 가지 정보를 담는다.
 
-- **principal**: 사용자를 식별하는 값이다. 아이디·비밀번호 방식에서는 보통 사용자 정보 객체가 들어가지만, 단순한 문자열이어도 된다. 우리 예제에서는 `"admin"`, `"device"` 같은 이름을 넣는다.
+- **principal**: 사용자를 식별하는 값이다. 아이디·비밀번호 방식에서는 보통 사용자 정보 객체가 들어가지만, 단순한 문자열이어도 된다. 이 글에서는 이해하기 쉽게 `"admin"` 같은 회원의 아이디 문자열을 넣는다.
 - **credentials**: 본인임을 증명한 값이다. 보통 비밀번호다. 인증이 끝난 뒤에는 유출되지 않도록 비워 두는 경우가 많다.
 - **authorities**: 사용자에게 부여된 권한 목록이다. 다음 장에서 본다.
 
@@ -99,18 +99,18 @@ String name = authentication.getName();
 Collection<? extends GrantedAuthority> authorities = authentication.getAuthorities();
 ```
 
-컨트롤러에서는 더 간단하다. 메서드 파라미터로 `Authentication`을 선언하면 Spring MVC가 현재 사용자를 넣어 준다. 3편의 `AdminDeviceController`에 로그를 한 줄 추가해 보자.
+컨트롤러에서는 더 간단하다. 메서드 파라미터로 `Authentication`을 선언하면 Spring MVC가 현재 사용자를 넣어 준다. 3편의 `AdminMemberController`에 로그를 한 줄 추가해 보자.
 
 ```java
 @RestController
-public class AdminDeviceController {
+public class AdminMemberController {
 
-    private static final Logger log = LoggerFactory.getLogger(AdminDeviceController.class);
+    private static final Logger log = LoggerFactory.getLogger(AdminMemberController.class);
 
-    @GetMapping("/api/admin/devices")
-    public List<String> devices(Authentication authentication) {
-        log.info("기기 목록 조회: {}", authentication.getName());
-        return List.of("device-1", "device-2");
+    @GetMapping("/api/admin/members")
+    public List<String> members(Authentication authentication) {
+        log.info("회원 목록 조회: {}", authentication.getName());
+        return List.of("member-1", "member-2");
     }
 }
 ```
@@ -161,7 +161,16 @@ public class HealthController {
 
 ## 6. 자료에서 만나는 `AuthenticationManager`
 
-Spring Security 자료를 읽다 보면 `AuthenticationManager`, `ProviderManager`, `AuthenticationProvider`라는 이름을 자주 만난다. 이들은 자격 증명을 검증하는 과정을 표준화한 구조로, 필터가 아직 확인되지 않은 자격 증명을 담은 `Authentication`(`isAuthenticated()`가 `false`)을 넘기면 검증을 마친 `Authentication`(`isAuthenticated()`가 `true`)을 돌려준다. 폼 로그인이나 HTTP Basic이 이 구조 위에서 동작한다. 하지만 1장에서 본 대로 Spring Security는 `SecurityContextHolder`가 어떻게 채워졌는지 따지지 않고, 공식 문서도 이 구조가 필수는 아니라고 설명한다. 이 시리즈는 이 구조를 쓰지 않고, 다음 글에서 필터가 토큰을 확인한 뒤 `SecurityContextHolder`에 직접 넣는다.
+Spring Security 자료를 읽다 보면 `AuthenticationManager`라는 이름을 자주 만난다. 자격 증명을 검증하는 과정을 표준화한 것으로, 아직 확인되지 않은 자격 증명을 담은 `Authentication`을 넘기면 검증을 마친 `Authentication`을 돌려준다.
+
+이 시리즈에서는 인증을 두 곳에서 하고, 두 곳의 방식이 다르다.
+
+| 시점 | 확인하는 것 | 방법 |
+| --- | --- | --- |
+| 로그인할 때 | 아이디와 비밀번호 | `AuthenticationManager`에 맡긴다 |
+| 로그인 이후의 요청 | `accessToken` | 필터가 직접 확인해 `SecurityContextHolder`에 넣는다 |
+
+비밀번호 비교는 Spring Security가 이미 잘 만들어 둔 구조를 쓰고, 토큰 확인은 직접 만든다. 1장에서 본 대로 Spring Security는 `SecurityContextHolder`가 어떻게 채워졌는지 따지지 않으므로 두 방식을 함께 써도 문제가 없다.
 
 ---
 
