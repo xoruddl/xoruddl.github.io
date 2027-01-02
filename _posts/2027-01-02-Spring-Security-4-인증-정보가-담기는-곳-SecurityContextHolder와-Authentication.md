@@ -68,7 +68,7 @@ Authentication authentication = UsernamePasswordAuthenticationToken.authenticate
 ```
 인가 규칙                      Authentication의 authorities
 hasRole("ADMIN")     ◀──▶    "ROLE_ADMIN"
-hasRole("DEVICE")    ◀──▶    "ROLE_DEVICE"
+hasRole("USER")      ◀──▶    "ROLE_USER"
 ```
 
 `AuthorizationFilter`는 `SecurityContextHolder`에서 `Authentication`을 꺼내고, 그 `authorities`에 규칙이 요구하는 이름이 있는지 비교한다. 인가 판단의 실체는 이 문자열 비교다.
